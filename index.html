@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>촉법소년 바로 알기 OX 퀴즈</title>
+    <style>
+        body { font-family: 'Pretendard', sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        #quiz-container { background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 400px; width: 90%; text-align: center; }
+        .question { font-size: 1.2rem; font-weight: bold; margin-bottom: 1.5rem; word-break: keep-all; }
+        .buttons { display: flex; gap: 1rem; justify-content: center; }
+        button { padding: 1rem 2rem; font-size: 1.5rem; border: none; border-radius: 10px; cursor: pointer; transition: 0.2s; color: white; }
+        .btn-o { background-color: #2ecc71; }
+        .btn-x { background-color: #e74c3c; }
+        button:hover { opacity: 0.8; transform: translateY(-2px); }
+        #result { margin-top: 1.5rem; display: none; padding: 1rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.5; }
+        .correct { background-color: #d4edda; color: #155724; }
+        .wrong { background-color: #f8d7da; color: #721c24; }
+        #next-btn { margin-top: 1rem; background-color: #3498db; font-size: 1rem; padding: 0.8rem 1.5rem; display: none; }
+    </style>
+</head>
+<body>
+    <div id="quiz-container">
+        <div id="progress" style="margin-bottom: 10px; font-size: 0.8rem; color: #666;"></div>
+        <div class="question" id="question-text">질문을 불러오는 중...</div>
+        <div class="buttons" id="btn-group">
+            <button class="btn-o" onclick="checkAnswer('O')">O</button>
+            <button class="btn-x" onclick="checkAnswer('X')">X</button>
+        </div>
+        <div id="result"></div>
+        <button id="next-btn" onclick="nextQuestion()">다음 문제</button>
+    </div>
+
+    <script>
+        const quizData = [
+            { q: "만 15세인 중학생이 범죄를 저질렀을 경우, 법적으로 '촉법소년'에 해당하여 형사 처벌을 받지 않는다.", a: "X", r: "만 14세 이상부터는 '범죄소년'으로 분류되어 형사 처벌이 가능해집니다." },
+            { q: "촉법소년이 소년원 송치 처분을 받더라도, 이 기록은 전과 기록(빨간 줄)으로 남지 않는다.", a: "O", r: "소년법상 보호처분은 소년의 장래에 영향을 미치지 않으며 전과로 기록되지 않습니다." },
+            { q: "촉법소년은 형사 미성년자이므로 죄를 지어도 소년원 송치 등 법적 제재를 전혀 받지 않는다.", a: "X", r: "형사 처벌만 면제될 뿐, 사회봉사나 소년원 송치 같은 '보호처분'은 받게 됩니다." }
+        ];
+
+        let currentIdx = 0;
+
+        function showQuestion() {
+            const q = quizData[currentIdx];
+            document.getElementById('progress').innerText = `${currentIdx + 1} / ${quizData.length}`;
+            document.getElementById('question-text').innerText = q.q;
+            document.getElementById('result').style.display = 'none';
+            document.getElementById('next-btn').style.display = 'none';
+            document.getElementById('btn-group').style.display = 'flex';
+        }
+
+        function checkAnswer(userAns) {
+            const q = quizData[currentIdx];
+            const resultDiv = document.getElementById('result');
+            const isCorrect = userAns === q.a;
+            
+            resultDiv.style.display = 'block';
+            resultDiv.className = isCorrect ? 'correct' : 'wrong';
+            resultDiv.innerHTML = `<strong>${isCorrect ? '정답입니다!' : '틀렸습니다!'}</strong><br>${q.r}`;
+            
+            document.getElementById('btn-group').style.display = 'none';
+            document.getElementById('next-btn').style.display = 'inline-block';
+            if (currentIdx === quizData.length - 1) document.getElementById('next-btn').innerText = "처음으로 돌아가기";
+        }
+
+        function nextQuestion() {
+            currentIdx = (currentIdx + 1) % quizData.length;
+            if (currentIdx === 0) document.getElementById('next-btn').innerText = "다음 문제";
+            showQuestion();
+        }
+
+        showQuestion();
+    </script>
+</body>
+</html>
